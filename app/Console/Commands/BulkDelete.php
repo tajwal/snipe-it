@@ -80,16 +80,16 @@ class BulkDelete extends Command
         /** @var User $admin */
         $admin = User::findOrFail((int) $adminId);
 
-        // Step 3: Which companies?
+        // Step 3: Which Offices?
         if (! Company::exists()) {
-            error('No companies found. Please create at least one company before using this command.');
+            error('No offices found. Please create at least one company before using this command.');
 
             return 1;
         }
 
         $selectedCompanyKeys = multisearch(
-            label: 'Which companies would you like to check in and delete items for?',
-            placeholder: 'Type to search companies...',
+            label: 'Which offices would you like to check in and delete items for?',
+            placeholder: 'Type to search offices...',
             options: function (string $value): array {
                 $results = [];
 
@@ -110,7 +110,7 @@ class BulkDelete extends Command
             },
             scroll: 10,
             required: 'Please select at least one company.',
-            hint: 'If you\'re searching on several differently named companies, use the up-arrow to go back to the search box to search again. ',
+            hint: 'If you\'re searching on several differently named offices, use the up-arrow to go back to the search box to search again. ',
         );
 
         $includeNullCompany = in_array('__null__', $selectedCompanyKeys);
@@ -238,13 +238,13 @@ class BulkDelete extends Command
         $this->line('   SUMMARY OF ACTIONS');
         $this->line('  ════════════════════════════════════════════════════');
         $this->line("   Admin user:      {$admin->first_name} {$admin->last_name} ({$admin->username})");
-        $this->line('   Companies:       '.implode(', ', $selectedCompanyNames));
+        $this->line('   Offcies:       '.implode(', ', $selectedCompanyNames));
         $this->line('   Item types:      '.implode(', ', $selectedTypes));
         $this->line("   Delete mode:     {$deleteType}");
         $this->line('   Notifications:   '.($sendNotifications ? 'Yes' : 'No'));
         $this->line('   Clear logs:      '.($clearLogs ? 'Yes' : 'No'));
         $this->line('   Delete files:    '.($deleteFiles ? 'Yes' : 'No'));
-        $this->line('   Delete companies: '.($deleteCompanyType === 'keep' ? 'No' : ucfirst($deleteCompanyType).' delete'));
+        $this->line('   Delete offices: '.($deleteCompanyType === 'keep' ? 'No' : ucfirst($deleteCompanyType).' delete'));
         $this->line('   Backup first:    '.($doBackup ? 'Yes' : 'No'));
         $this->line('   Dry run:         '.($dryRun ? 'Yes' : 'No'));
         $this->line('');

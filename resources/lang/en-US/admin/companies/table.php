@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'companies' => 'Companies',
-    'create' => 'Create Company',
-    'email' => 'Company Email',
-    'title' => 'Company',
-    'phone' => 'Company Phone',
-    'update' => 'Update Company',
-    'name' => 'Company Name',
+    'companies' => 'Offices',
+    'create' => 'Create Office',
+    'email' => 'Office Email',
+    'title' => 'Office',
+    'phone' => 'Office Phone',
+    'update' => 'Update Office',
+    'name' => 'Office Name',
     'id' => 'ID',
 ];

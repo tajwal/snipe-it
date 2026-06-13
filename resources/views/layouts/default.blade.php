@@ -2026,6 +2026,7 @@
 
                 <div class="hidden-xs pull-left">
                     <div class="pull-left footer-links">
+                        @if(App::getLocale() !== 'en-US')
                          {!! trans('general.footer_credit') !!}
 
                         <a target="_blank" href="https://bsky.app/profile/snipeitapp.com" rel="noopener" data-tooltip="true" data-title="Join us on Bluesky">
@@ -2040,6 +2041,7 @@
                         <a target="_blank" href="https://discord.gg/yZFtShAcKk" rel="noopener" data-tooltip="true" data-title="Join us on Discord">
                             <i class="fa-brands fa-discord fa-fw"></i>
                         </a>
+                        @endif
 
                     </div>
                     <div class="pull-right">
@@ -2057,7 +2059,7 @@
 
 
 
-                    @if ($snipeSettings->support_footer!='off')
+                    {{-- @if ($snipeSettings->support_footer!='off')
                         @if (($snipeSettings->support_footer=='on') || (($snipeSettings->support_footer=='admin') && (Auth::user()->isSuperUser()=='1')))
                             <a target="_blank" class="label label-default"
                                href="https://snipe-it.readme.io/docs/overview"
@@ -2071,7 +2073,7 @@
                         <a target="_blank" class="label label-default" rel="noopener"
                            href="{{  $snipeSettings->privacy_policy_link }}"
                            target="_new">{{ trans('admin/settings/general.privacy_policy') }}</a>
-                    @endif
+                    @endif --}}
                     </div>
                     <br>
                     @if ($snipeSettings->footer_text!='')

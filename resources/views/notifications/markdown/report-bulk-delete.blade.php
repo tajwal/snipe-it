@@ -5,7 +5,7 @@
 **Date:** {{ $runAt->format('Y-m-d H:i:s') }}<br>
 **Mode:** {{ $dryRun ? 'Dry run (no changes made)' : 'Live run' }}<br>
 **Delete type:** {{ ucfirst($deleteType) }}<br>
-**Companies:** {{ implode(', ', $companyNames) }}<br>
+**Offices:** {{ implode(', ', $companyNames) }}<br>
 **Item types:** {{ implode(', ', $selectedTypes) }}
 
 ---

@@ -21,7 +21,7 @@ return [
     ],
     'admin' => [
         'name' => 'Admin Access',
-        'note' => 'Determines whether the user has access to most aspects of the system EXCEPT the System Admin Settings. These users will be able to manage users, locations, categories, etc, but ARE constrained by Full Multiple Company Support if it is enabled.',
+        'note' => 'Determines whether the user has access to most aspects of the system EXCEPT the System Admin Settings. These users will be able to manage users, locations, categories, etc, but ARE constrained by Full Multiple Office Support if it is enabled.',
     ],
 
     'import' => [
@@ -141,7 +141,7 @@ return [
     ],
 
     'companiesfiles' => [
-        'name' => 'Manage Company Files',
+        'name' => 'Manage Office Files',
         'note' => 'Allows the user to upload, download, and delete files associated with companies. (This only makes sense with view privileges or higher.)',
     ],
 
@@ -395,20 +395,20 @@ return [
         'name' => 'Delete Manufacturers',
     ],
     'companies' => [
-        'name' => 'Companies',
-        'note' => 'Grants access to the Companies section of the application.',
+        'name' => 'Offices',
+        'note' => 'Grants access to the Offices section of the application.',
     ],
     'companiesview' => [
-        'name' => 'View Companies',
+        'name' => 'View Offices',
     ],
     'companiescreate' => [
-        'name' => 'Create New Companies',
+        'name' => 'Create New Offices',
     ],
     'companiesedit' => [
-        'name' => 'Edit Companies',
+        'name' => 'Edit Offices',
     ],
     'companiesdelete' => [
-        'name' => 'Delete Companies',
+        'name' => 'Delete Offices',
     ],
     'user-self-accounts' => [
         'name' => 'User Self Accounts',

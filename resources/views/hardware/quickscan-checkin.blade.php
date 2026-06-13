@@ -29,13 +29,27 @@
                 <div class="box-body">
                     {{csrf_field()}}
 
-                    <!-- Asset Tag -->
+                    <!-- Scan By -->
+                    <div class="form-group">
+                        <label for="scan_by_field" class="col-md-3 control-label">{{ trans('general.audit_by_field') }}</label>
+                        <div class="col-md-8">
+                            <select name="scan_by_field" data-minimum-results-for-search="Infinity" id="scan_by_field" style="width: 100% !important" class="form-control select2" aria-label="scan_by_field">
+                                <option value="asset_tag">{{ trans('general.asset_tag') }}</option>
+                                <option value="serial" {{ ($snipeSettings->unique_serial != '1') ? 'disabled' : '' }}>{{ trans('general.serial_number') }}</option>
+                            </select>
+                            <p class="help-block">
+                                <x-icon type="tip"/>
+                                {{ trans('general.audit_by_field_help') }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Asset Tag / Serial -->
                     <div class="form-group {{ $errors->has('asset_tag') ? 'error' : '' }}">
-                        <label for="asset_tag" class="col-md-3 control-label" id="checkin_tag">{{ trans('general.asset_tag') }}</label>
+                        <label for="asset_tag" class="col-md-3 control-label" id="checkin_key_label">{{ trans('general.asset_tag') }}</label>
                         <div class="col-md-9">
                             <div class="input-group col-md-11 required">
                                 <input type="text" class="form-control" name="asset_tag" id="asset_tag" value="{{ old('asset_tag') }}" required>
-
                             </div>
                             {!! $errors->first('asset_tag', '<span class="alert-msg" aria-hidden="true"><i class="fas fa-times" aria-hidden="true"></i> :message</span>') !!}
                         </div>
@@ -208,7 +222,15 @@
             $('#checkin-counter').html(y);
         }
 
-        $("#checkin_tag").focus();
+        $(document.body).on("change", "#scan_by_field", function () {
+            if (this.value === 'serial') {
+                $('label#checkin_key_label').text('{{ trans('general.serial_number') }}');
+            } else {
+                $('label#checkin_key_label').text('{{ trans('general.asset_tag') }}');
+            }
+        });
+
+        $('input#asset_tag').focus();
 
     </script>
 @stop

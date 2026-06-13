@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * This controller handles all actions related to Companies for
+ * This controller handles all actions related to Offices for
  * the Snipe-IT Asset Management application.
  *
  * @version    v1.0
