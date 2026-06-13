@@ -1219,7 +1219,21 @@ class AssetsController extends Controller
         if ($tag == null && null !== ($request->input('asset_tag'))) {
             $tag = $request->input('asset_tag');
         }
-        $asset = Asset::where('asset_tag', $tag)->first();
+
+        $scan_by = $request->input('scan_by_field', 'asset_tag');
+
+        if ($scan_by === 'serial') {
+            $settings = Setting::getSettings();
+            if ($settings->unique_serial == '1') {
+                $asset = Asset::where('serial', trim($tag))->first();
+            } else {
+                return response()->json(Helper::formatStandardApiResponse('error', [
+                    'asset_tag' => e($tag),
+                ], trans('general.audit_by_field_help')));
+            }
+        } else {
+            $asset = Asset::where('asset_tag', $tag)->first();
+        }
 
         if ($asset) {
             return $this->checkin($request, $asset->id);
@@ -1227,7 +1241,7 @@ class AssetsController extends Controller
 
         return response()->json(Helper::formatStandardApiResponse('error', [
             'asset' => e($tag),
-        ], 'Asset with tag '.e($tag).' not found'));
+        ], 'Asset with '.e($scan_by).' '.e($tag).' not found'));
     }
 
     /**
